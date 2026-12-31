@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Simmi — Midnight 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="letter">
+  <!-- Discreet Top Bar (matches video chrome) -->
+  <header class="topbar" aria-label="Page navigation and clock">
+    <div class="topbar-left" id="topbarTitle">a letter for Simmi</div>
+
+    <nav class="page-switcher" aria-label="Switch experience">
+      <button type="button" class="switcher-btn is-active" data-switch="letter" aria-pressed="true">
+        Midnight Letter
+      </button>
+      <button type="button" class="switcher-btn" data-switch="bridge" aria-pressed="false">
+        Midnight Bridge
+      </button>
+    </nav>
+
+    <div class="topbar-right" id="topbarClock">Thu 31 Dec 11:59 PM</div>
+  </header>
+
+  <!-- =========================================================
+       PAGE 1: MIDNIGHT LETTER (Video 1)
+       ========================================================= -->
+  <main id="page-letter" class="page page-letter is-active" aria-label="Midnight Letter">
+    <!-- Ambient dark wood plank wall + soft drapes + subtle moon sconce -->
+    <div class="wood-backdrop" aria-hidden="true">
+      <div class="wood-curtain wood-curtain-left"></div>
+      <div class="wood-curtain wood-curtain-right"></div>
+      <div class="wood-sconce"></div>
+      <div class="wood-vignette"></div>
+    </div>
+
+    <!-- Fireworks overlay canvas for Page 1 celebration -->
+    <canvas id="letterFireworks" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+    <!-- View 1B: Sealed Envelope + Active Countdown (also shows "sealed." briefly) -->
+    <section id="letterSealedView" class="letter-view letter-sealed-view is-visible" aria-label="Sealed letter countdown">
+      <div class="sealed-stage">
+        <!-- Tilted handcrafted SVG envelope with dusty-teal ribbon, blossoms & wax seal -->
+        <div class="envelope-stage">
+          <button
+            type="button"
+            id="envelopeButton"
+            class="envelope-btn"
+            aria-label="Try to open the sealed letter"
+            title="Opens at midnight"
+          >
+            <svg
+              id="envelopeSvg"
+              class="envelope-svg"
+              viewBox="0 0 640 420"
+              role="img"
+              aria-label="Cream envelope sealed with a dusty-teal ribbon, white jasmine blossoms, and a red clock wax seal"
+            >
+              <defs>
+                <filter id="envShadow" x="-15%" y="-15%" width="130%" height="140%">
+                  <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#040b0d" flood-opacity="0.62" />
+                </filter>
+                <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2c2419" flood-opacity="0.25" />
+                </filter>
+                <filter id="sealShadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#250908" flood-opacity="0.52" />
+                </filter>
+                <filter id="paperNoise" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="11" result="noise" />
+                  <feColorMatrix type="matrix" values="
+                    0 0 0 0 0.72
+                    0 0 0 0 0.65
+                    0 0 0 0 0.54
+                    0 0 0 0.08 0" in="noise" result="tinted" />
+                  <feComposite operator="in" in="tinted" in2="SourceGraphic" result="clipped" />
+                  <feBlend mode="multiply" in="SourceGraphic" in2="clipped" />
+                </filter>
+
+                <linearGradient id="envBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f6efe1" />
+                  <stop offset="52%" stop-color="#ece2ce" />
+                  <stop offset="100%" stop-color="#ded1b7" />
+                </linearGradient>
+                <linearGradient id="envLeftGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#eee4d0" />
+                  <stop offset="100%" stop-color="#e3d6be" />
+                </linearGradient>
+                <linearGradient id="envRightGrad" x1="100%" y1="0%" x2="0%" y2="50%">
+                  <stop offset="0%" stop-color="#eae0cb" />
+                  <stop offset="100%" stop-color="#dcd0b6" />
+                </linearGradient>
+                <linearGradient id="envBottomGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#e2d5bc" />
+                  <stop offset="100%" stop-color="#f2eadb" />
+                </linearGradient>
+                <linearGradient id="envTopFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#faf5ea" />
+                  <stop offset="68%" stop-color="#f0e7d6" />
+                  <stop offset="100%" stop-color="#e2d6bf" />
+                </linearGradient>
+
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6fa3a3" />
+                  <stop offset="28%" stop-color="#4e8487" />
+                  <stop offset="70%" stop-color="#35686d" />
+                  <stop offset="100%" stop-color="#254c51" />
+                </linearGradient>
+                <linearGradient id="ribbonSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="48%" stop-color="rgba(255,255,255,0.2)" />
+                  <stop offset="56%" stop-color="rgba(255,255,255,0.04)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+
+                <radialGradient id="waxOuter" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#d25245" />
+                  <stop offset="40%" stop-color="#a82d26" />
+                  <stop offset="78%" stop-color="#7c1c18" />
+                  <stop offset="100%" stop-color="#5a1110" />
+                </radialGradient>
+                <radialGradient id="waxInner" cx="42%" cy="36%" r="62%">
+                  <stop offset="0%" stop-color="#c84539" />
+                  <stop offset="65%" stop-color="#8c201b" />
+                  <stop offset="100%" stop-color="#661412" />
+                </radialGradient>
+                <linearGradient id="goldCrack" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff4c4" />
+                  <stop offset="50%" stop-color="#f6c667" />
+                  <stop offset="100%" stop-color="#ffe7a3" />
+                </linearGradient>
+                <radialGradient id="petalGrad" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="65%" stop-color="#f3eee2" />
+                  <stop offset="100%" stop-color="#dfd6c3" />
+                </radialGradient>
+                <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#5b7a62" />
+                  <stop offset="55%" stop-color="#3c5b47" />
+                  <stop offset="100%" stop-color="#274031" />
+                </linearGradient>
+                <linearGradient id="leafLightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#78987b" />
+                  <stop offset="100%" stop-color="#486952" />
+                </linearGradient>
+              </defs>
+
+              <!-- Envelope base -->
+              <g filter="url(#envShadow)">
+                <rect x="30" y="28" width="580" height="364" rx="4" fill="url(#envBodyGrad)" />
+                <!-- Side & bottom fold triangles -->
+                <polygon points="30,28 320,224 30,392" fill="url(#envLeftGrad)" />
+                <polygon points="610,28 320,224 610,392" fill="url(#envRightGrad)" />
+                <polygon points="30,392 320,192 610,392" fill="url(#envBottomGrad)" stroke="#d5c6ad" stroke-width="1" />
+                <!-- Subtle crease lines -->
+                <line x1="30" y1="392" x2="262" y2="232" stroke="#cbbba0" stroke-width="1" opacity="0.65" />
+                <line x1="610" y1="392" x2="378" y2="232" stroke="#cbbba0" stroke-width="1" opacity="0.65" />
+                <!-- Top flap -->
+                <g filter="url(#flapShadow)" class="envelope-top-flap">
+                  <path
+                    d="M30,28 L610,28 L334,230 Q320,240 306,230 Z"
+                    fill="url(#envTopFlapGrad)"
+                    stroke="#ded1b9"
+                    stroke-width="1"
+                  />
+                </g>
+              </g>
+
+              <!-- Dusty-teal horizontal satin ribbon -->
+              <g class="envelope-ribbon">
+                <rect x="28" y="216" width="584" height="22" rx="1" fill="#183135" opacity="0.32" transform="translate(0,4)" />
+                <rect x="28" y="214" width="584" height="22" fill="url(#ribbonGrad)" />
+                <rect x="28" y="214" width="584" height="22" fill="url(#ribbonSheen)" />
+                <!-- Subtle woven edge stitching -->
+                <line x1="28" y1="217.5" x2="612" y2="217.5" stroke="#a8cfd0" stroke-opacity="0.35" stroke-width="0.9" />
+                <line x1="28" y1="232.5" x2="612" y2="232.5" stroke="#183135" stroke-opacity="0.45" stroke-width="1" />
+              </g>
+
+              <!-- Botanical jasmine blossom sprigs tucked left & right behind seal -->
+              <g class="envelope-botanicals">
+                <!-- Left sprig -->
+                <g transform="translate(262,226)">
+                  <path d="M2,0 Q-48,14 -102,42" stroke="#3c5540" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  <path d="M-24,7 Q-62,-8 -96,-2" stroke="#3c5540" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <!-- Leaves -->
+                  <path d="M-12,2 C-24,-18 -46,-26 -62,-20 C-50,-4 -32,8 -12,2 Z" fill="url(#leafGrad)" />
+                  <path d="M-28,12 C-42,32 -66,40 -86,36 C-72,18 -50,6 -28,12 Z" fill="url(#leafGrad)" />
+                  <path d="M-56,16 C-74,0 -94,-4 -112,4 C-94,20 -74,24 -56,16 Z" fill="url(#leafLightGrad)" />
+                  <path d="M-46,24 C-56,44 -76,56 -96,56 C-84,36 -66,24 -46,24 Z" fill="url(#leafGrad)" />
+                  <path d="M-84,34 C-98,28 -112,30 -122,40 C-108,48 -94,46 -84,34 Z" fill="url(#leafLightGrad)" />
+                  <path d="M-8,12 C-16,30 -28,46 -44,50 C-36,30 -22,16 -8,12 Z" fill="url(#leafLightGrad)" />
+                  <!-- White jasmine flowers -->
+                  <g transform="translate(-44, 6) scale(0.95)">
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(72)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(144)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(216)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="4.2" fill="#e5be67" />
+                    <circle cx="-1" cy="-1" r="2" fill="#f7dfa0" />
+                  </g>
+                  <g transform="translate(-78, 22) scale(0.72) rotate(24)">
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(72)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(144)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(216)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="4.2" fill="#dfb55a" />
+                  </g>
+                  <g transform="translate(-26, 28) scale(0.56) rotate(-18)">
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(72)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(144)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(216)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="4.2" fill="#e5be67" />
+                  </g>
+                  <!-- Tiny white buds -->
+                  <circle cx="-98" cy="1" r="4.5" fill="#faf6ee" />
+                  <circle cx="-106" cy="40" r="4" fill="#f5efe3" />
+                </g>
+
+                <!-- Right sprig -->
+                <g transform="translate(378,224)">
+                  <path d="M-2,0 Q42,-16 92,-46" stroke="#3c5540" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                  <path d="M22,-6 Q56,8 88,6" stroke="#3c5540" stroke-width="1.9" fill="none" stroke-linecap="round" />
+                  <!-- Leaves -->
+                  <path d="M8,-2 C22,-22 44,-32 62,-28 C50,-8 30,4 8,-2 Z" fill="url(#leafGrad)" />
+                  <path d="M18,6 C34,20 58,24 76,16 C62,2 40,-4 18,6 Z" fill="url(#leafLightGrad)" />
+                  <path d="M44,-14 C60,-34 80,-44 98,-40 C86,-20 66,-10 44,-14 Z" fill="url(#leafLightGrad)" />
+                  <path d="M52,-4 C72,-10 92,-6 108,4 C88,16 68,12 52,-4 Z" fill="url(#leafGrad)" />
+                  <path d="M10,12 C22,28 36,38 54,40 C44,20 28,10 10,12 Z" fill="url(#leafGrad)" />
+                  <path d="M68,-28 C82,-44 94,-58 110,-62 C102,-42 86,-28 68,-28 Z" fill="url(#leafGrad)" />
+                  <!-- White jasmine flowers -->
+                  <g transform="translate(34, -22) scale(0.92) rotate(14)">
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(72)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(144)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(216)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="4.2" fill="#e5be67" />
+                    <circle cx="-1" cy="-1" r="2" fill="#f7dfa0" />
+                  </g>
+                  <g transform="translate(68, -6) scale(0.76) rotate(-20)">
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(72)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(144)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(216)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="4.2" fill="#dfb55a" />
+                  </g>
+                  <g transform="translate(46, 14) scale(0.58) rotate(36)">
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(72)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(144)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(216)" />
+                    <ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="url(#petalGrad)" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="4.2" fill="#e5be67" />
+                  </g>
+                  <circle cx="94" cy="-36" r="4.2" fill="#faf6ee" />
+                  <circle cx="88" cy="10" r="3.8" fill="#f5efe3" />
+                </g>
+              </g>
+
+              <!-- Glossy crimson wax seal with embossed clock dial -->
+              <g class="wax-seal-group" transform="translate(320, 224)" filter="url(#sealShadow)">
+                <!-- Left half of wax seal (splits gently at midnight) -->
+                <g class="wax-half wax-half-left">
+                  <path
+                    d="M2,-57 C-14,-59 -28,-53 -40,-42 C-52,-30 -59,-14 -56,4 C-54,19 -48,34 -34,45 C-21,55 -8,59 4,56 L2,30 L-3,12 L4,-8 L-2,-28 Z"
+                    fill="url(#waxOuter)"
+                  />
+                </g>
+                <!-- Right half of wax seal -->
+                <g class="wax-half wax-half-right">
+                  <path
+                    d="M0,-57 C16,-58 31,-50 42,-39 C54,-27 60,-9 56,9 C53,24 44,40 30,49 C18,56 9,58 -2,56 L2,30 L-3,12 L4,-8 L-2,-28 Z"
+                    fill="url(#waxOuter)"
+                  />
+                </g>
+                <!-- Intact full seal overlay for seamless look before cracking -->
+                <path
+                  class="wax-rim"
+                  d="M0,-58 C18,-59 35,-50 46,-37 C56,-25 60,-7 56,11 C52,27 42,43 27,51 C13,59 -6,59 -22,52 C-38,45 -50,31 -55,13 C-60,-4 -55,-24 -43,-38 C-31,-51 -16,-57 0,-58 Z"
+                  fill="url(#waxOuter)"
+                />
+                <!-- Raised rim highlight -->
+                <ellipse cx="0" cy="0" rx="45" ry="45" fill="none" stroke="#e47264" stroke-opacity="0.35" stroke-width="3.5" />
+                <!-- Inner stamp depression -->
+                <circle cx="0" cy="0" r="40" fill="url(#waxInner)" stroke="#5b1211" stroke-opacity="0.65" stroke-width="2" />
+                <!-- Specular gloss arc -->
+                <path
+                  d="M-36,-18 A40,40 0 0,1 14,-37"
+                  fill="none"
+                  stroke="#ffd4c8"
+                  stroke-opacity="0.38"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <!-- Embossed clock tick marks -->
+                <g class="seal-clock-ticks" stroke="#f0a894" stroke-opacity="0.58" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="0" y1="-34" x2="0" y2="-28" />
+                  <line x1="0" y1="28" x2="0" y2="34" />
+                  <line x1="-34" y1="0" x2="-28" y2="0" />
+                  <line x1="28" y1="0" x2="34" y2="0" />
+                  <line x1="17" y1="-29.4" x2="14.5" y2="-25.1" stroke-width="1.2" />
+                  <line x1="29.4" y1="-17" x2="25.1" y2="-14.5" stroke-width="1.2" />
+                  <line x1="29.4" y1="17" x2="25.1" y2="14.5" stroke-width="1.2" />
+                  <line x1="17" y1="29.4" x2="14.5" y2="25.1" stroke-width="1.2" />
+                  <line x1="-17" y1="29.4" x2="-14.5" y2="25.1" stroke-width="1.2" />
+                  <line x1="-29.4" y1="17" x2="-25.1" y2="14.5" stroke-width="1.2" />
+                  <line x1="-29.4" y1="-17" x2="-25.1" y2="-14.5" stroke-width="1.2" />
+                  <line x1="-17" y1="-29.4" x2="-14.5" y2="-25.1" stroke-width="1.2" />
+                </g>
+                <!-- Live miniature clock hands inside seal -->
+                <line
+                  id="sealHourHand"
+                  x1="0"
+                  y1="2"
+                  x2="0"
+                  y2="-18"
+                  stroke="#fbe4cf"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  opacity="0.92"
+                />
+                <line
+                  id="sealMinuteHand"
+                  x1="0"
+                  y1="3"
+                  x2="0"
+                  y2="-27"
+                  stroke="#fff3df"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  opacity="0.95"
+                />
+                <circle cx="0" cy="0" r="3.2" fill="#f7d7b8" />
+                <!-- Glowing crack seam revealed at midnight -->
+                <path
+                  class="wax-crack"
+                  d="M1,-49 L-2,-25 L4,-6 L-3,13 L2,31 L0,49"
+                  fill="none"
+                  stroke="url(#goldCrack)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right column: Copy + active timer + final 3-2-1 + "sealed." cue -->
+        <div class="sealed-info">
+          <div id="sealedNormalInfo" class="sealed-normal-info">
+            <p class="sealed-label">a letter for</p>
+            <h2 id="sealedRecipient" class="sealed-recipient">Simmi</h2>
+            <div id="letterCountdown" class="letter-countdown" aria-live="off">00:00:00</div>
+            <p class="sealed-sublabel">opens at midnight</p>
+            <p id="sealTeaseMsg" class="seal-tease-msg" aria-live="polite"></p>
+          </div>
+
+          <div id="sealedFeedbackInfo" class="sealed-feedback-info" aria-live="polite">
+            <span class="sealed-just-text">sealed.</span>
+          </div>
+
+          <div id="letterBigDigit" class="letter-big-digit" aria-live="assertive" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 1C: Midnight 2027 Celebration -->
+    <section id="letterCelebrateView" class="letter-view letter-celebrate-view" aria-label="Happy New Year 2027">
+      <div class="celebrate-year" id="letterCelebrateYear">2027</div>
+    </section>
+
+    <!-- View 1D: Opened Torn Parchment Letter -->
+    <section id="letterOpenView" class="letter-view letter-open-view" aria-label="Opened midnight letter">
+      <div class="parchment-wrap">
+        <article class="parchment-card parchment-letter">
+          <div class="parchment-grain" aria-hidden="true"></div>
+          <p id="openGreeting" class="letter-greeting">Simmi,</p>
+          <p id="openBody" class="letter-body">you're my first text of 2027. i planned it that way.</p>
+          <p id="openSignature" class="letter-signature">Ani</p>
+          <p id="openPs" class="letter-ps"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PAGE 2: MIDNIGHT BRIDGE (Video 2)
+       ========================================================= -->
+  <main id="page-bridge" class="page page-bridge" aria-label="Midnight Bridge Kiss">
+    <canvas id="bridgeCanvas" class="bridge-canvas" aria-label="Animated moonlit bridge scene"></canvas>
+
+    <!-- Countdown overlay centered above full moon -->
+    <div id="bridgeTimerOverlay" class="bridge-timer-overlay">
+      <div id="bridgeCountdown" class="bridge-countdown" aria-live="off">00:00:00</div>
+      <div id="bridgeUntilLabel" class="bridge-until-label">until midnight</div>
+    </div>
+
+    <!-- Midnight reveal text beneath the kissing couple -->
+    <div id="bridgeRevealOverlay" class="bridge-reveal-overlay" aria-live="polite">
+      <div id="bridgeRevealYear" class="bridge-reveal-year">2027</div>
+      <div id="bridgeRevealGreeting" class="bridge-reveal-greeting">happy new year, Simmi</div>
+      <div id="bridgeRevealMessage" class="bridge-reveal-message">next year, no bridge. just you.</div>
+      <div id="bridgeRevealFrom" class="bridge-reveal-from">Ani</div>
+    </div>
+  </main>
+
+  <!-- Subtle Floating Action Controls (discreet so scenes match the videos) -->
+  <div class="control-dock" aria-label="Experience controls">
+    <button type="button" id="btnCopyLink" class="dock-btn" title="Copy shareable link">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+      <span>Copy link</span>
+    </button>
+
+    <button type="button" id="btnPreview10s" class="dock-btn" title="Preview final 10 seconds to midnight">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="5 3 19 12 5 21 5 3" />
+      </svg>
+      <span id="previewBtnLabel">Preview 10s</span>
+    </button>
+
+    <button type="button" id="btnLive" class="dock-btn is-hidden" title="Return to live countdown">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Live</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="fireworks.js"></script>
+  <script src="letter.js"></script>
+  <script src="bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
